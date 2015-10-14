@@ -509,8 +509,31 @@ table correlation, of "<code>a</code>".</blockquote>
 <blockquote><em>Since:</em> 2.8.4</blockquote>
 
 <h4>pushAcls</h4>
-Specifies whether ACLs and group memberships are send to the GSA.
+Specifies whether ACLs and group memberships are sent to the GSA for secure items. ACLs are part of the indexed documents. Group memberships are fed separately to the GSA, and the schedule for group feeds is controlled by the [groupFeedSchedule](#groupfeedschedule) property.
 
+One of the following values:<br>
+<dl>
+<dt><tt>false</tt>
+<dd>Do not send ACLs and group memberships. Secure items require late binding authZ.<br>
+<dt><tt>true</tt>
+<dd>Send ACLs and group memberships. Secure items use early binding.</dd>
+
+<em>Default Value:</em>
+<pre><code>    &lt;property name="pushAcls" value="true" /&gt;<br>
+</code></pre>
+
+<em>Since:</em> 3.4
+
+<h4>groupFeedSchedule</h4>
+Specifies a cron schedule for group membership feeds. The [pushAcls](pushacls) property must be set to `true` for group feeds to be sent.
+
+The schedule value uses the cron format `minute hour dayOfMonth month dayOfWeek`. For example, the default value of `0 0 * * *` feeds groups daily at midnight.
+
+<em>Default Value:</em>
+<pre><code>    &lt;property name="groupFeedSchedule" value="0 0 * * *" /&gt;<br>
+</code></pre>
+
+<em>Since:</em> 3.4
 
 <h4>trackDeletedItems</h4>
 <blockquote>Specifies whether to track items that have been deleted from<br>
