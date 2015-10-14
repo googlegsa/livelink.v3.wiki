@@ -508,6 +508,10 @@ table correlation, of "<code>a</code>".</blockquote>
 
 <blockquote><em>Since:</em> 2.8.4</blockquote>
 
+<h4>pushAcls</h4>
+Specifies whether ACLs and group memberships are send to the GSA.
+
+
 <h4>trackDeletedItems</h4>
 <blockquote>Specifies whether to track items that have been deleted from<br>
 the Livelink repository, so that those items may also be deleted<br>
@@ -636,6 +640,31 @@ implementation class will be used to get hierarchy information.</blockquote>
 </code></pre></blockquote>
 
 <blockquote><em>Since:</em> 2.6.10</blockquote>
+
+<h4>useDTreeAncestorsFirst</h4>
+
+Specifies whether to perform a join with DTreeAncestors to get hierarchy information. The join may be faster or slower than getting the hierarchy information separately. It is most beneficial when only a small portion of a large repository is being indexed.
+
+You must also set the [useDTreeAncestors](#usedtreeancestors) property to `true` (the default) to use this optimization. It is not compatible with the genealogists.
+
+To use this optimization with Oracle, a view needs to be added to the white list. See the [Release Notes](https://raw.githubusercontent.com/googlegsa/livelink.v3/master/RELEASE_NOTES) for details about the white list.
+
+<pre><code>    (select * from DTree join DTreeAncestors using (DataID)<br>
+        order by ModifyDate, DataID)<br>
+</code></pre>
+
+One of the following values:<br>
+<dl>
+<dt><tt>false</tt>
+<dd>Use one or more separate database queries to get information about the hierarchy.<br>
+<dt><tt>true</tt>
+<dd>Use a join with the DTreeAncestors table.</dd>
+
+<em>Default Value:</em>
+<pre><code>    &lt;property name="useDTreeAncestorsFirst" value="false" /&gt;<br>
+</code></pre>
+
+<em>Since:</em> 3.4
 
 <h3>Other Properties</h3>
 
