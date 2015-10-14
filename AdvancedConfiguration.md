@@ -707,7 +707,7 @@ present in the credentials.
 <dt><tt>LdapAuthenticationManager</tt>
 <dd>This implementation uses the provided credentials
 to authenticate against an LDAP server. Two
-properties are required:</dd>
+properties are required:
 <dl>
 <dt><tt>providerUrl</tt>
 <dd>The LDAP or LDAPS URL for the directory server.
@@ -717,7 +717,7 @@ properties are required:</dd>
 parameter should be supplied;<br>
 the provided username will be substituted
 there. For example:
-<pre>uid={0},ou=people,dc=example,dc=com</pre></dd>
+<pre>uid={0},ou=people,dc=example,dc=com</pre></dd></dd>
 
 <em>Default Value:</em>
 <pre><code>    &lt;property name="authenticationManager"&gt;<br>
