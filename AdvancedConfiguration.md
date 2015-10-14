@@ -470,7 +470,7 @@ Excluding hidden items, by setting this property to false,
 requires the use of the DTreeAncestors table in Livelink, which in
 turn requires that the Livelink Recommender agent be enabled. The
 latest monthly Livelink patches are recommended. Setting
-<a href='AdvancedConfiguration#useDTreeAncestors.md'>useDTreeAncestors</a>
+[useDTreeAncestors](#usedtreeancestors)
 to <tt>false</tt> is not supported with this configuration.
 
 One of the following values:
@@ -645,7 +645,7 @@ of the performance issues and other bugs have been fixed in the latest monthly p
 would be nice not to rely on DTreeAncestors since many deployments have incomplete or missing
 data.
 
-If the use of DTreeAncestors is disabled, then a <a href='AdvancedConfiguration#genealogist.md'>Genealogist</a>
+If the use of DTreeAncestors is disabled, then a [Genealogist](#genealogist)
 implementation class will be used to get hierarchy information.
 
 One of the following values:
@@ -746,8 +746,8 @@ but custom implementations can be used.
 <h4>publicContentAuthorizationManager</h4>
 The <tt>AuthorizationManager</tt> instance to use
 when assigning public access to documents that are accessible
-by the <a href='AdvancedConfiguration#publicContentUsername.md'>publicContentUsername</a> user.
-Unlike the <a href='AdvancedConfiguration#authorizationManager.md'>authorizationManager</a>, this
+by the [publicContentUsername](#publiccontentusername) user.
+Unlike the [authorizationManager](#authorizationmanager), this
 bean must be an instance of <tt>LivelinkAuthorizationManager</tt>.
 
 There is a single <tt>AuthorizationManager</tt> in the connector,
@@ -844,8 +844,7 @@ be determined automatically.
 <h4>genealogist</h4>
 The name of the <tt>Genealogist</tt> implementation
 class to use to lookup folder hierarchy information when
-<a href='AdvancedConfiguration#useDTreeAncestors.md'>useDTreeAncestors</a>
-is <tt>false</tt>.
+[useDTreeAncestors](#usedtreeancestors) is <tt>false</tt>.
 
 There are three <tt>Genealogist</tt> implementations in the
 <tt>com.google.enterprise.connector.otex</tt> package:
