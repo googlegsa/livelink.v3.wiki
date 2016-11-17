@@ -127,6 +127,9 @@ this property to <tt>FALSE</tt> or <tt>LEGACY</tt>.
 For authorization, the DNS-style domains are not preserved and the
 <tt>windowsDomain</tt> property is never used.
 
+For ACLs and groups, in version 3.4 or later, the configured <tt>windowsDomain</tt>
+property may be used if this property is set to any value other than <tt>TRUE</tt>.
+
 <em>Default Value:</em>
 <pre><code>    &lt;property name="domainAndName" value="legacy"/&gt;<br>
 </code></pre>
@@ -134,7 +137,7 @@ For authorization, the DNS-style domains are not preserved and the
 <em>Since:</em> 2.8
 
 <h4>windowsDomain</h4>
-The Windows domain to authenticate users against.
+The Windows domain to use for authentication and access control.
 
 <em>Livelink API:</em> <tt>userName</tt> parameter.
 
@@ -143,6 +146,13 @@ for authentication. This value is not used for the Livelink
 system administrator or the traversal user. This parameter will
 always be used, whether authentication is done via HTTP
 tunneling or not.
+
+For ACLs and groups, in version 3.4 or later, this value <em>may</em> be used.
+If this property is configured with a non-empty value, the <tt>domainAndName</tt>
+property is not <tt>TRUE</tt>, the user or group is external (that is, synchronized 
+from a directory server), and the user or group name does not already 
+contain a domain name, then the value of this property will be prepended to the
+user and group names in ACLs and group memberships.
 
 <em>Default Value:</em>
 <pre><code>    &lt;property name="windowsDomain" value=""/&gt;<br>
