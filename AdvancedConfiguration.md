@@ -547,7 +547,9 @@ Specifies whether to track items that have been deleted from
 the Livelink repository, so that those items may also be deleted
 from the Google search index.
 
-For optimal performance tracking deleted items, the Livelink
+For optimal performance tracking deleted items, the <tt>useIndexedDeleteQuery</tt>
+property should be set to <tt>true</tt>. This property was added in version 3.4.
+With earlier versions of the connector, the Livelink
 system administrator should add a database index for the AuditID,
 AuditDate, and EventID columns of the DAuditNew table of the
 Livelink backend database.
@@ -569,6 +571,32 @@ Google Search Appliance.</dd>
 <em>Default Value:</em>
 <pre><code>    &lt;property name="trackDeletedItems" value="true" /&gt;<br>
 </code></pre>
+
+<h4>useIndexedDeleteQuery</h4>
+
+Specifies that the connector should use a query optimized for the default indexes of Livelink when checking for deletes.
+
+To use this optimization with Oracle, a view needs to be added to the white list. See the [Release Notes](https://raw.githubusercontent.com/googlegsa/livelink.v3/master/RELEASE_NOTES) for details about the white list.
+
+<pre><code>    (select b.*,<br>
+         TO_CHAR(AuditDate, 'YYYY-MM-DD HH24:MI:SS') as GoogleAuditDate<br>
+     from DAuditNew b)<br>
+</code></pre>
+
+For optimal performance tracking deleted items when this property is <tt>false</tt>, which is the default value, the Livelink system administrator should add a database index for the AuditID, AuditDate, and EventID columns of the DAuditNew table of the Livelink backend database.
+
+One of the following values:
+<dl>
+<dt><tt>false</tt>
+<dd>Use the legacy query, which requires a custom index for optimal performance.
+<dt><tt>true</tt>
+<dd>Use an improved query, which uses the default indexes.</dd>
+
+<em>Default Value:</em>
+<pre><code>    &lt;property name="useIndexedDeleteQuery" value="false" /&gt;<br>
+</code></pre>
+
+<em>Since:</em> 3.4
 
 <h4>displayPatterns</h4>
 A map of the relative display URLs used in search results.
